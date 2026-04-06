@@ -1,0 +1,44 @@
+header:
+  version: 14
+
+repos:
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    tag: yocto-5.3.2
+    path: layers/openembedded-core
+    layers:
+      meta:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    tag: yocto-5.3.2
+    path: layers/bitbake
+    layers:
+      bitbake: disabled
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    tag: yocto-5.3.2
+    path: layers/meta-yocto
+    layers:
+      meta-poky:
+      meta-yocto-bsp:
+    
+  meta-riscv:
+    url: https://github.com/riscv/meta-riscv
+    branch: whinlatter
+    path: layers/meta-riscv
+
+  meta-usbgadgetos:
+    url: git@github.com:ivbakula/meta-usbgadgetos.git
+    branch: master
+    path: layers/meta-usbgadgetos
+
+local_conf_header:
+  meta-custom: |
+    MACHINE = "mangopi-mq-pro"
+    DISTRO = "usbgadgetos"
+    WKS_FILE:mangopi-mq-pro = "usbgadgetos-sdcard-image.wks"
+
+target:
+  - usbgadgetos-image

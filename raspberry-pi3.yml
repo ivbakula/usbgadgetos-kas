@@ -1,0 +1,43 @@
+header:
+  version: 14
+
+repos:
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    tag: yocto-5.3.2
+    path: layers/openembedded-core
+    layers:
+      meta:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    tag: yocto-5.3.2
+    path: layers/bitbake
+    layers:
+      bitbake: disabled
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    tag: yocto-5.3.2
+    path: layers/meta-yocto
+    layers:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-raspberrypi:
+    url: git://git.yoctoproject.org/meta-raspberrypi
+    branch: whinlatter
+    path: layers/meta-raspberrypi
+
+  meta-usbgadgetos:
+    url: git@github.com:ivbakula/meta-usbgadgetos.git
+    branch: master
+    path: layers/meta-usbgadgetos
+
+local_conf_header:
+  meta-custom: |
+    MACHINE = "raspberrypi3"
+    DISTRO = "usbgadgetos"
+
+target:
+  - usbgadgetos-image
